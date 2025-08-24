@@ -1,0 +1,30 @@
+* {
+    margin: 0;
+    padding: 0
+}
+
+*,:after,:before {
+    box-sizing: border-box
+}
+
+
+body{
+    font-family: $font-family;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a{
+    text-decoration: none;
+}
+
+img,svg,video {
+    height: auto;
+    max-width: 100%
+}
+
+.global-image
+ {
+    aspect-ratio: 16 / 9;
+}

@@ -1,0 +1,296 @@
+.header-master{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 3rem;
+    // border-bottom: 1px solid rgba($color-principal,.3);
+    .supheader{
+        background-color: $secondary-color;
+        padding: 1rem;
+        width: 100%;
+
+
+        &__wrap{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        &__date{
+            color:#fff;
+            font-size: .9rem;
+        }
+        &__temas{
+            display: flex;
+            flex-direction: row;
+            gap: .5rem;
+            .text-temas{
+                color: #fff;
+                margin: 0;
+                font-size: .9rem;
+            }
+            .temasLista{
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-direction: row;
+                gap: 1rem;
+
+                li a{
+                    color:#fff;
+                    text-decoration: none;
+                    font-size: .9rem;
+                }
+            }
+        }
+        &__datosEcon{
+            display: flex;
+            flex-direction: row;
+            gap: 1rem;
+            .uf,
+            .dolar{
+                color: #fff;
+                font-size: .9rem;
+                text-align: center;
+            }
+        }
+    }
+    .logo{
+        width: 210px;
+        margin: 0 auto;
+        padding:2rem 0;
+    }
+
+.section-categorias{
+  background-color: #fff;
+    width: 100%;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba($secondary-color,.1);
+    border-top: 1px solid rgba($secondary-color,.1);
+    .menu-categorias{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        list-style: none;
+        gap: 1.5rem;
+        width: 100%;
+        li a{
+            color: $color-principal;
+            text-decoration: none;
+            font-weight: $fw700;
+            font-size: 1rem;
+            transition: color .3s;
+            &:hover{
+                color:$secondary-color;
+            }
+        }
+    }
+}
+
+}
+
+#header-principal {
+    position: relative; /* Posición normal */
+    top: 0;
+    width: 100%;
+    transition: all 0.3s ease;
+    z-index: 1000;
+  }
+  
+  .logo-sticky {
+    opacity: 0; /* Oculta el logo por defecto */
+    transform: translateY(-20px);
+    transition: all 0.5s ease;
+    width: 126px;
+    margin-left: 35px;
+  }
+  
+  /* Estilos cuando el encabezado está fijo */
+  .header-fijo #header-principal {
+    position: fixed; /* Posición fija */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  .header-fijo .logo-sticky {
+    opacity: 1; /* Muestra el logo */
+    transform: translateY(0);
+  }
+
+  .logo-sticky {
+    display: none; /* Oculta el logo por completo */
+  }
+  
+  .header-fijo .logo-sticky {
+    display: block; /* Muestra el logo */
+    animation: fadeIn 0.5s ease-in-out; /* Aplica una animación CSS */
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+
+  //menu sidebar
+
+
+  /* Estilos para el botón de hamburguesa */
+.menu-toggle {
+  position: sticky;
+  top: 20px;
+  right: 20px;
+  width: 30px;
+  height: 25px;
+  cursor: pointer;
+  z-index: 1; /* Asegúrate de que esté por encima del menú */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.search{
+  position: sticky;
+  top: 20px;
+  right: 20px;
+  width: 30px;
+  height: 25px;
+  z-index: 1; /* Asegúrate de que esté por encima del menú */
+  .search-ico{
+    position: relative;
+    top: -16px;
+    right: 26px;
+    cursor: pointer;
+    width: 25px;
+  }
+}
+
+.menu-toggle span {
+  width: 100%;
+  height: 3px;
+  background-color: #333;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Animación del botón a una 'X' */
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(11px) rotate(45deg);
+}
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-11px) rotate(-45deg);
+}
+
+
+/* Estilos para el menú desplegable (sidebar) */
+.menu-sidebar {
+  position: fixed;
+  top: 0;
+  right: -300px; /* Oculta el menú fuera de la pantalla */
+  width: 300px;
+  height: 100%;
+  background-color: #f0f0f0;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+  transition: right 0.1s ease-in-out; /* Animación de desplazamiento */
+  z-index: 1000;
+  padding-top: 60px;
+}
+
+.menu-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-sidebar li a {
+  display: block;
+  padding: 15px 20px;
+  color: #333;
+  text-decoration: none;
+  border-bottom: 1px solid #ccc;
+  font-weight: $fw500;
+  font-size: 1.15rem;
+  &:hover{
+    color: $secondary-color;
+    font-weight: $fw600;
+  }
+}
+
+/* Estado activo: el menú se desliza a la vista */
+.menu-sidebar.active {
+  right: 0;
+}
+
+.close-btn{
+  font-size: 2.1rem;
+  cursor: pointer;
+  font-weight: $fw600;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+
+
+//search
+
+/* Estilos del contenedor del formulario */
+.search-container {
+  max-height: 0; /* Oculta el contenedor */
+  overflow: hidden; /* Oculta el contenido que sobresale */
+  transition: max-height 0.5s ease-in-out; /* Animación de expansión */
+  background-color: #f8f8f8;
+  position: relative;
+  top: 16px;
+}
+
+/* Estilos del formulario de búsqueda */
+.search-container form {
+  display: flex;
+  padding: 20px;
+  justify-content: center;
+}
+
+.search-container input {
+  width: 70%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-right: 0;
+  border-radius: 5px 0 0 5px;
+}
+
+.search-container button {
+  padding: 10px 15px;
+  background-color:$secondary-color;
+  color: white;
+  border: none;
+  margin-left:0;
+  cursor: pointer;
+  transition: all .3s;
+  img{
+    width: 22px;
+  }
+  &:hover{
+    background-color:rgba($secondary-color,.8)
+  }
+}
+
+/* Estilos del botón de activación */
+.search-toggle {
+  cursor: pointer;
+  padding: 15px;
+  text-align: center;
+
+}
+
+/* Clase para expandir el div */
+.search-container.active {
+  max-height: 200px; /* Un valor lo suficientemente grande para mostrar el formulario */
+}
